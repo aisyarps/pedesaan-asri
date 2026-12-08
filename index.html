@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desa Asri</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8f1;
+    color: #263b2b;
+}
+
+/* NAVBAR */
+header {
+    background: #245b37;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #b7e4a8;
+}
+
+/* HALAMAN */
+.halaman {
+    display: none;
+    min-height: 75vh;
+}
+
+.halaman.aktif {
+    display: block;
+}
+
+/* BERANDA */
+.hero {
+    min-height: 500px;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.tombol {
+    display: inline-block;
+    background: #75a843;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.tombol:hover {
+    background: #4d792c;
+}
+
+/* BAGIAN UMUM */
+section {
+    padding: 55px 8%;
+}
+
+.judul {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.judul h2 {
+    font-size: 30px;
+    color: #245b37;
+    margin-bottom: 10px;
+}
+
+.profil {
+    text-align: center;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* KARTU GAMBAR */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.card h3 {
+    padding: 15px 15px 5px;
+    color: #245b37;
+}
+
+.card p {
+    padding: 5px 15px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#potensi {
+    background: #e9f2e3;
+}
+
+/* HALAMAN INFORMASI */
+.informasi {
+    text-align: center;
+    padding: 45px 8%;
+}
+
+.informasi p {
+    line-height: 1.8;
+}
+
+.tombol-kembali {
+    margin-top: 25px;
+}
+
+/* MODAL KETERANGAN FOTO */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.terbuka {
+    display: flex;
+}
+
+.isi-modal {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+}
+
+.isi-modal img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.keterangan {
+    padding: 20px;
+}
+
+.keterangan h2 {
+    color: #245b37;
+    margin-bottom: 12px;
+}
+
+.keterangan p {
+    line-height: 1.7;
+}
+
+.tutup {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* KONTAK DAN FOOTER */
+.kontak {
+    background: #245b37;
+    color: white;
+    text-align: center;
+    line-height: 2;
+}
+
+footer {
+    background: #173d25;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">🌾 DESA ASRI</div>
+
+    <nav>
+        <a onclick="pindahHalaman('beranda')">Beranda</a>
+        <a onclick="pindahHalaman('informasi')">Informasi Desa</a>
+    </nav>
+</header>
+
+<!-- HALAMAN PERTAMA -->
+<div id="beranda" class="halaman aktif">
+
+    <div class="hero">
+        <div>
+            <h1>SELAMAT DATANG DI DESA ASRI</h1>
+            <p>Keindahan alam, budaya, dan kehidupan masyarakat pedesaan.</p>
+            <button class="tombol"
+            onclick="pindahHalaman('informasi')">
+                Jelajahi Desa →
+            </button>
+        </div>
+    </div>
+
+    <section>
+        <div class="judul">
+            <h2>Pesona Desa Asri</h2>
+            <p>Mengenal keindahan dan potensi kehidupan desa.</p>
+        </div>
+
+        <div class="profil">
+            <p>
+                Desa Asri merupakan gambaran kehidupan pedesaan
+                yang memiliki lingkungan alami, udara sejuk,
+                serta masyarakat yang ramah. Desa memiliki
+                berbagai potensi alam yang dapat dikembangkan
+                untuk meningkatkan kesejahteraan masyarakat.
+            </p>
+
+            <br>
+
+            <button class="tombol"
+            onclick="pindahHalaman('informasi')">
+                Lihat Informasi Desa
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<!-- HALAMAN KEDUA -->
+<div id="informasi" class="halaman">
+
+    <section class="informasi">
+        <div class="judul">
+            <h2>Informasi Desa Asri</h2>
+            <p>Kenali potensi dan keindahan desa kami.</p>
+        </div>
+
+        <p>
+            Desa Asri memiliki berbagai kekayaan alam,
+            mulai dari sektor pertanian, perkebunan,
+            peternakan hingga wisata alam. Seluruh potensi
+            tersebut menjadi bagian penting dalam kehidupan
+            masyarakat pedesaan.
+        </p>
+    </section>
+
+    <!-- PERTANIAN -->
+    <section id="potensi">
+        <div class="judul">
+            <h2>🌾 Potensi Desa</h2>
+            <p>Kegiatan ekonomi masyarakat pedesaan.</p>
+        </div>
+
+        <div class="container">
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+                alt="Persawahan"
+                onclick="lihatFoto(this,'Pertanian','Pertanian merupakan salah satu mata pencaharian utama masyarakat desa. Tanaman padi, sayuran, dan berbagai hasil pangan dibudidayakan untuk memenuhi kebutuhan masyarakat.')">
+
+                <h3>Pertanian</h3>
+                <p>Kegiatan bercocok tanam untuk menghasilkan bahan pangan.</p>
+            </div>
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600"
+                alt="Perkebunan"
+                onclick="lihatFoto(this,'Perkebunan','Perkebunan menghasilkan berbagai jenis tanaman seperti buah-buahan dan tanaman lainnya. Hasil perkebunan dapat dimanfaatkan maupun dijual untuk menambah penghasilan masyarakat.')">
+
+                <h3>Perkebunan</h3>
+                <p>Pengelolaan tanaman yang menghasilkan berbagai produk alam.</p>
+            </div>
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1493962853295-0fd70327578a?w=600"
+                alt="Peternakan"
+                onclick="lihatFoto(this,'Peternakan','Peternakan merupakan kegiatan memelihara hewan seperti sapi, kambing, dan ayam. Hasil peternakan dapat dimanfaatkan sebagai sumber pangan dan penghasilan.')">
+
+                <h3>Peternakan</h3>
+                <p>Kegiatan memelihara hewan untuk memenuhi kebutuhan masyarakat.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WISATA -->
+    <section>
+        <div class="judul">
+            <h2>🏞️ Wisata Desa</h2>
+            <p>Keindahan alam yang dapat dinikmati bersama.</p>
+        </div>
+
+        <div class="container">
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600"
+                alt="Pemandangan alam"
+                onclick="lihatFoto(this,'Pemandangan Alam','Pemandangan alam pedesaan menawarkan suasana yang sejuk, hamparan hijau, serta udara segar yang membuat pengunjung merasa nyaman.')">
+
+                <h3>Pemandangan Alam</h3>
+                <p>Keindahan alam dengan suasana yang sejuk dan menenangkan.</p>
+            </div>
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=600"
+                alt="Air terjun"
+                onclick="lihatFoto(this,'Air Terjun','Air terjun merupakan salah satu daya tarik wisata alam. Aliran air dan lingkungan hijau menjadi pemandangan yang menarik untuk dikunjungi.')">
+
+                <h3>Air Terjun</h3>
+                <p>Wisata alam dengan pemandangan air dan pepohonan hijau.</p>
+            </div>
+
+            <div class="card">
+                <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600"
+                alt="Wisata pedesaan"
+                onclick="lihatFoto(this,'Wisata Pedesaan','Wisata pedesaan memberikan pengalaman menikmati suasana alami, mengenal kehidupan masyarakat, serta melihat keindahan lingkungan sekitar.')">
+
+                <h3>Wisata Pedesaan</h3>
+                <p>Menikmati suasana desa dan kehidupan masyarakat.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="kontak">
+        <h2>Hubungi Kami</h2>
+        <p>Desa Asri, Indonesia</p>
+        <p>Email: desaasri@email.com</p>
+        <p>Telepon: 08xxxxxxxxxx</p>
+    </section>
+
+    <section style="text-align:center; padding:30px;">
+        <button class="tombol"
+        onclick="pindahHalaman('beranda')">
+            ← Kembali ke Beranda
+        </button>
+    </section>
+
+</div>
+
+<!-- MODAL KETERANGAN FOTO -->
+<div class="modal" id="modal">
+    <div class="isi-modal">
+
+        <button class="tutup" onclick="tutupFoto()">×</button>
+
+        <img id="gambarModal" src="" alt="Foto pilihan">
+
+        <div class="keterangan">
+            <h2 id="judulModal"></h2>
+            <p id="teksModal"></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Desa Asri</p>
+    <p>Website Informasi Pedesaan | X RPL 2</p>
+</footer>
+
+<script>
+
+// PINDAH HALAMAN
+function pindahHalaman(nama) {
+
+    document.querySelectorAll('.halaman').forEach(function(halaman) {
+        halaman.classList.remove('aktif');
+    });
+
+    document.getElementById(nama).classList.add('aktif');
+
+    window.scrollTo(0, 0);
+}
+
+// MENAMPILKAN KETERANGAN FOTO
+function lihatFoto(gambar, judul, keterangan) {
+
+    document.getElementById('gambarModal').src = gambar.src;
+
+    document.getElementById('judulModal').innerText = judul;
+
+    document.getElementById('teksModal').innerText = keterangan;
+
+    document.getElementById('modal').classList.add('terbuka');
+}
+
+// MENUTUP KETERANGAN FOTO
+function tutupFoto() {
+
+    document.getElementById('modal').classList.remove('terbuka');
+
+}
+
+// MENUTUP MODAL KETIKA AREA LUAR DIKLIK
+document.getElementById('modal').addEventListener('click', function(e) {
+
+    if (e.target === this) {
+        tutupFoto();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
